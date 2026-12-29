@@ -10,8 +10,8 @@ from pathlib import Path
 import openpyxl
 
 STATIONS = {  # 地点名: (番号, 英字, 気象官署, Wikidata, Wikipedia見出し)
-    "福岡": ("47807", "fukuoka", "福岡管区気象台", None, "福岡市"),
-    "熊本": ("47819", "kumamoto", "熊本地方気象台", None, "熊本市"),
+    "福岡": ("47807", "fukuoka", "福岡管区気象台", "Q26600", "福岡市"),
+    "熊本": ("47819", "kumamoto", "熊本地方気象台", "Q199889", "熊本市"),
     "大阪": ("47772", "osaka", "大阪管区気象台", "Q35765", "大阪市"),
     "名古屋": ("47636", "nagoya", "名古屋地方気象台", "Q11751", "名古屋市"),
     "東京": ("47662", "tokyo", "東京管区気象台", "Q1490", "東京都"),
@@ -136,8 +136,9 @@ jp:duration a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label
 jp:completenessPercent a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "年間の有効時間の割合(%)"@ja .
 jp:limitedObservationTimes a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "1日の一部の時刻しか値がない年"@ja .
 """]
+    wards = {'47807': '40133A1972', '47819': '43101A2012', '47772': '27128A1989', '47636': '23101A1968', '47662': '13101A1968'}  # Geoshape の市区町村(現在の所在地)
     for city, (code, en, office, qid, page) in STATIONS.items():
-        link = f" ; skos:related <http://www.wikidata.org/entity/{qid}>" if qid else ""
+        link = f" ; dct:spatial <https://geoshape.ex.nii.ac.jp/city/resource/{wards[code]}> ; skos:related <http://www.wikidata.org/entity/{qid}>"
         m.append(f'st:{code} a sosa:FeatureOfInterest ; rdfs:label "{city}"@ja, "{en.title()}"@en ; dct:identifier "{code}" ; '
                  f'rdfs:comment "気象庁の観測地点({office})。都市全域の代表値ではない。"@ja ; '
                  f'rdfs:seeAlso <https://ja.wikipedia.org/wiki/{page}>{link} .\n')

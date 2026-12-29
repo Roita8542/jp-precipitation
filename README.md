@@ -58,6 +58,8 @@ CSVとRDFでは、欠測を status=missing / jp:Missing で表し、値を持た
 
 RDFのURIは https://roita8542.github.io/jp-precipitation/ を基にした識別子です。地点、データセット、用語などのURIは説明ページ（https://roita8542.github.io/jp-precipitation/ ）で参照できます。個々の観測値のURIにはページがありません。
 
+外部リンク：各地点から、現在の所在地の市区町村（Geoshape、dct:spatial）と、対応する都市のWikidata項目（skos:related）へリンクしています。過去の観測場所を示すものではありません。
+
 ## 4. 値の表し方
 
 | 表記 | 意味 |
