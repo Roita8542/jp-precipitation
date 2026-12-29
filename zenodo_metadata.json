@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "upload_type": "dataset",
+    "title": "Long-term hourly and annual maximum 1–24 h precipitation at five Japanese stations (1891–2025)",
+    "creators": [
+      {
+        "name": "Ono, Riku",
+        "affiliation": "National Institute of Technology, Oita College"
+      }
+    ],
+    "description": "Hourly precipitation and annual maximum 1–24 h precipitation totals for five Japan Meteorological Agency (JMA) stations: Tokyo, Nagoya, Osaka, Fukuoka and Kumamoto (1891–2025; Fukuoka from 1896). Processed from data obtained through the JMA historical weather data download service; this is not an unmodified JMA product. Missing values are distinguished from zero. Observation sites, instruments and observation frequency changed over the period, so the record is not homogeneous. In particular, Fukuoka 1953–1955 has only three hourly values per day. See README.md before analysis.",
+    "keywords": [
+      "precipitation",
+      "hourly rainfall",
+      "annual maximum",
+      "extreme rainfall",
+      "Japan",
+      "hydrology",
+      "agricultural engineering",
+      "降水量",
+      "極端降水",
+      "農業土木"
+    ],
+    "language": "jpn",
+    "version": "1.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://www.data.jma.go.jp/risk/obsdl/index.php",
+        "relation": "isDerivedFrom",
+        "scheme": "url"
+      }
+    ]
+  }
+}

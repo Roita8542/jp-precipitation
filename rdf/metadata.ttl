@@ -1,0 +1,37 @@
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix jp: <https://roita8542.github.io/jp-precipitation/def/> .
+@prefix st: <https://roita8542.github.io/jp-precipitation/station/> .
+@prefix ds: <https://roita8542.github.io/jp-precipitation/dataset/> .
+
+<https://roita8542.github.io/jp-precipitation/creator> a prov:Person ; rdfs:label "小野 凌空"@ja, "Ono, Riku"@en .
+ds:all a dcat:Dataset ;
+  dct:title "日本5都市の長期毎時降水量および年最大1～24時間降水量データセット"@ja,
+    "Long-term hourly and annual maximum 1-24 h precipitation at five Japanese stations"@en ;
+  dct:description "気象庁の過去の気象データを加工したデータセット。観測条件は期間を通じて同一ではない。"@ja ;
+  dct:creator <https://roita8542.github.io/jp-precipitation/creator> ; dct:source <https://www.data.jma.go.jp/risk/obsdl/index.php> ; prov:wasDerivedFrom <https://www.data.jma.go.jp/risk/obsdl/index.php> ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dct:hasPart ds:hourly, ds:annualmax .
+ds:hourly a dcat:Dataset ; dct:title "毎時降水量"@ja .
+ds:annualmax a dcat:Dataset ; dct:title "年最大1～24時間降水量"@ja .
+jp:hourlyPrecipitation a sosa:ObservableProperty ; rdfs:label "1時間降水量"@ja .
+jp:annualMaxPrecipitation a sosa:ObservableProperty ; rdfs:label "年最大継続時間降水量"@ja .
+jp:hourlyTotal a sosa:Procedure ; rdfs:comment "resultTime までの前1時間の降水量(日本標準時)。0は降水現象なしと0.0 mmを区別しない。観測方法・観測回数は時代により異なる。"@ja .
+jp:movingSumAnnualMax a sosa:Procedure ; rdfs:comment "各年内で連続N時間の合計を1時間ずつずらして求めた最大値。欠測を含む窓は除外。年の最後の値は12月31日24時。"@ja .
+jp:status a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "観測値の状態"@ja .
+jp:Missing a skos:Concept ; rdfs:label "欠測"@ja .
+jp:duration a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "継続時間"@ja .
+jp:completenessPercent a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "年間の有効時間の割合(%)"@ja .
+jp:limitedObservationTimes a <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property> ; rdfs:label "1日の一部の時刻しか値がない年"@ja .
+st:47807 a sosa:FeatureOfInterest ; rdfs:label "福岡"@ja, "Fukuoka"@en ; dct:identifier "47807" ; rdfs:comment "気象庁の観測地点(福岡管区気象台)。都市全域の代表値ではない。"@ja ; rdfs:seeAlso <https://ja.wikipedia.org/wiki/福岡市> .
+st:47819 a sosa:FeatureOfInterest ; rdfs:label "熊本"@ja, "Kumamoto"@en ; dct:identifier "47819" ; rdfs:comment "気象庁の観測地点(熊本地方気象台)。都市全域の代表値ではない。"@ja ; rdfs:seeAlso <https://ja.wikipedia.org/wiki/熊本市> .
+st:47772 a sosa:FeatureOfInterest ; rdfs:label "大阪"@ja, "Osaka"@en ; dct:identifier "47772" ; rdfs:comment "気象庁の観測地点(大阪管区気象台)。都市全域の代表値ではない。"@ja ; rdfs:seeAlso <https://ja.wikipedia.org/wiki/大阪市> ; skos:related <http://www.wikidata.org/entity/Q35765> .
+st:47636 a sosa:FeatureOfInterest ; rdfs:label "名古屋"@ja, "Nagoya"@en ; dct:identifier "47636" ; rdfs:comment "気象庁の観測地点(名古屋地方気象台)。都市全域の代表値ではない。"@ja ; rdfs:seeAlso <https://ja.wikipedia.org/wiki/名古屋市> ; skos:related <http://www.wikidata.org/entity/Q11751> .
+st:47662 a sosa:FeatureOfInterest ; rdfs:label "東京"@ja, "Tokyo"@en ; dct:identifier "47662" ; rdfs:comment "気象庁の観測地点(東京管区気象台)。都市全域の代表値ではない。"@ja ; rdfs:seeAlso <https://ja.wikipedia.org/wiki/東京都> ; skos:related <http://www.wikidata.org/entity/Q1490> .
